@@ -1,36 +1,195 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kyno - Moteur d'Onboarding Bancaire et Compliance
 
-## Getting Started
+Kyno est une application web B2B conçue pour centraliser, structurer et contrôler la cohérence des dossiers clients pour l'onboarding bancaire et la compliance.
 
-First, run the development server:
+## 🎯 Vue d'ensemble
+
+Kyno simplifie la gestion des dossiers clients en automatisant :
+- **Collecte structurée** : Formulaires adaptés au type de client (particulier/entreprise)
+- **Téléversement de documents** : Gestion centralisée des pièces justificatives
+- **Contrôle de cohérence** : Détection automatique des champs manquants et incohérences
+- **Suivi du statut** : Brouillon → Incomplet → À revoir → Prêt
+
+## 🚀 Démarrage
+
+### Prérequis
+- Node.js 18+
+- npm ou yarn
+
+### Installation
+
+```bash
+cd kyno
+npm install
+```
+
+### Développement
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+L'application est accessible sur `http://localhost:3000`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Build pour la production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+## 📋 Fonctionnalités
 
-To learn more about Next.js, take a look at the following resources:
+### Dashboard
+- Vue d'ensemble des dossiers
+- Filtrage par statut
+- Statistiques rapides
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Création de dossier
+- Sélection du type de client (particulier ou entreprise)
+- Initialisation automatique des champs requis
+- Validation en temps réel
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Gestion des informations
+- Formulaires adaptés par type de client
+- Champs obligatoires et optionnels
+- Validation des données (email, téléphone, dates, etc.)
 
-## Deploy on Vercel
+### Téléversement de documents
+- Support PDF, Word, Images
+- Organisation par dossier
+- Historique des uploads
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Résumé et Validation
+- Barre de complétude
+- Détection des problèmes (erreurs, avertissements)
+- Statut global du dossier
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📊 Architecture
+
+### Base de données
+- SQLite (intégré, fichier `kyno.db`)
+- Tables : clients, dossiers, client_data, documents, inconsistencies
+
+### Frontend
+- Next.js 16 (React)
+- Tailwind CSS
+- Composants réutilisables
+
+### Backend
+- API REST avec Next.js App Router
+- Gestion des fichiers avec fs
+- Validation métier
+
+## 🏗️ Structure du projet
+
+```
+kyno/
+├── app/
+│   ├── page.tsx              # Page d'accueil
+│   ├── layout.tsx            # Layout global
+│   ├── dashboard/            # Dashboard
+│   ├── dossier/
+│   │   ├── create/          # Création de dossier
+│   │   └── [id]/            # Détail du dossier
+│   └── api/
+│       ├── dossiers/        # API dossiers
+│       └── documents/       # API documents
+├── components/              # Composants React
+├── lib/
+│   ├── db.ts               # Initialisation DB
+│   └── dossier-service.ts  # Logique métier
+├── public/
+│   └── uploads/            # Fichiers téléversés
+└── kyno.db                 # Base de données SQLite
+```
+
+## 📝 Schémas de données
+
+### Dossiers
+Statuts possibles :
+- `draft` : Brouillon
+- `incomplete` : Incomplet
+- `to_review` : À revoir (données invalides)
+- `ready` : Prêt
+
+### Types de clients
+- `individual` : Particulier (10 champs)
+- `company` : Entreprise (10 champs)
+
+### Inconsistencies
+Types :
+- `missing_field` : Champ obligatoire manquant
+- `invalid_value` : Format invalide
+- `data_conflict` : Incohérence détectée
+
+## 🔍 Validation et Contrôle
+
+Kyno effectue automatiquement :
+- Vérification des champs obligatoires
+- Validation des formats (email, téléphone, dates)
+- Contrôles de cohérence simples (SIRET/SIREN pour entreprises)
+- Calcul du taux de complétude
+
+## 📄 Pages principales
+
+| URL | Description |
+|-----|-------------|
+| `/` | Page d'accueil |
+| `/dashboard` | Tableau de bord des dossiers |
+| `/dossier/create` | Créer un nouveau dossier |
+| `/dossier/[id]` | Détail d'un dossier |
+
+## ⚙️ Configuration
+
+Aucune configuration supplémentaire requise pour le MVP.
+
+La base de données est créée automatiquement au premier démarrage.
+
+## 🛠️ Développement
+
+### Variables d'environnement
+Aucune variable requise pour le développement local.
+
+### Linting
+```bash
+npm run lint
+```
+
+## 📦 Dépendances principales
+
+- `next` : Framework React
+- `react` : Bibliothèque UI
+- `tailwindcss` : Style CSS
+- `better-sqlite3` : Base de données
+- `uuid` : Génération d'identifiants
+
+## 📋 Limitations MVP
+
+Kyno MVP n'inclut pas :
+- Authentification/autorisation
+- Chiffrement des données
+- Audit trail complet
+- Intégrations externes (API bancaires, etc.)
+- Machine Learning pour détection AML
+- Support multi-utilisateurs avec permissions
+- Workflow d'approbation
+
+## 🚀 Prochaines étapes possibles
+
+1. Authentification utilisateur
+2. Permissions et rôles (admin, compliance officer, etc.)
+3. Intégrations API (vérification SIRET, recherche SIREN)
+4. Workflow d'approbation
+5. Export PDF/Excel
+6. Notifications par email
+7. Dashboard analytique
+8. Historique et versioning des dossiers
+
+## 📝 License
+
+Propriétaire - À définir
+
+## 👥 Support
+
+Pour les questions ou problèmes, consultez la documentation ou contactez l'équipe Kyno.

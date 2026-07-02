@@ -1,65 +1,55 @@
-import Image from "next/image";
+import Link from 'next/link';
+import { AmbientMotion } from '@/components/ambient-motion';
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="ky-home-wrap">
+      <AmbientMotion />
+      <section className="ky-home-scroll-scene">
+        <div className="ky-home-sticky">
+          <div className="ky-home-depth-lines" aria-hidden>
+            {Array.from({ length: 6 }).map((_, index) => (
+              <span key={index} className="ky-depth-line" style={{ ['--line-index' as string]: index }} />
+            ))}
+          </div>
+
+          <div className="ky-home-content px-4">
+            <p className="ky-chip">kyc compliance</p>
+            <h1 className="ky-home-title">Kyno</h1>
+            <p className="ky-home-subtitle">
+              Un parcours de verification vivant: au scroll, vous traversez les couches de controle KYC comme un flux de decision.
+            </p>
+
+            <div className="ky-home-cta">
+              <Link href="/dashboard" className="ky-btn ky-btn-primary">
+                Acceder au dashboard
+              </Link>
+              <Link href="/dossier/create" className="ky-btn ky-btn-secondary">
+                Creer un dossier
+              </Link>
+            </div>
+          </div>
+
+          <div className="ky-home-cards" aria-hidden>
+            <article className="ky-flow-card ky-flow-card-a">
+              <p className="ky-flow-label">Collecte</p>
+              <p className="ky-flow-value">Identite client</p>
+            </article>
+            <article className="ky-flow-card ky-flow-card-b">
+              <p className="ky-flow-label">Verification</p>
+              <p className="ky-flow-value">Pieces justificatives</p>
+            </article>
+            <article className="ky-flow-card ky-flow-card-c">
+              <p className="ky-flow-label">Controle</p>
+              <p className="ky-flow-value">Incoherences detectees</p>
+            </article>
+            <article className="ky-flow-card ky-flow-card-d">
+              <p className="ky-flow-label">Decision</p>
+              <p className="ky-flow-value">Dossier pret</p>
+            </article>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </section>
     </div>
   );
 }
